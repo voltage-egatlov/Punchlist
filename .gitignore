@@ -1,0 +1,8 @@
+.build/
+build/
+.agent-logbook.md
+.agent-logbook.lock
+.claude/worktrees/
+.claude/settings.local.json
+.claude/session-state.md
+.DS_Store
