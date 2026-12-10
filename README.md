@@ -8,13 +8,29 @@ the file every second or two.
 It's built for the steps only *you* can do, like "click the button in App Store Connect" or
 "rotate that API key". Tasks can wait on other tasks, so the app shows you what you can do right now.
 
+## Quick start: let Claude set it up
+
+If you use [Claude Code](https://claude.com/claude-code), clone the repo, open Claude in it,
+and ask it to set things up:
+
+```sh
+git clone https://github.com/voltage-egatlov/Punchlist.git
+cd Punchlist
+claude
+```
+
+Then type: **"Set up Punchlist for me."** Claude follows `CLAUDE.md` in this repo. It builds
+and installs the app, then adds the instructions below to your global Claude settings, so
+every Claude session from then on keeps your list up to date. To do it by hand instead,
+read on.
+
 ## Install
 
 You need macOS 14 or later and Apple's command line tools (run `xcode-select --install` once
 if you've never installed them).
 
 ```sh
-git clone <this repo> Punchlist
+git clone https://github.com/voltage-egatlov/Punchlist.git
 cd Punchlist
 ./scripts/build-app.sh
 ```
