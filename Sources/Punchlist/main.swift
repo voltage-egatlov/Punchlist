@@ -24,7 +24,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         popover.behavior = .transient
-        popover.contentViewController = NSHostingController(rootView: ContentView(store: store))
+        // Give the popover its full size up front. Left to SwiftUI, it opens at a default size
+        // and then grows upward to fit, pushing the top of the list off the screen.
+        let hosting = NSHostingController(rootView: ContentView(store: store))
+        hosting.sizingOptions = []
+        popover.contentViewController = hosting
+        popover.contentSize = NSSize(width: 380, height: 520)
 
         // Ready-to-do count next to the icon.
         store.$document
