@@ -8,6 +8,11 @@ the file every second or two.
 It's built for the steps only *you* can do, like "click the button in App Store Connect" or
 "rotate that API key". Tasks can wait on other tasks, so the app shows you what you can do right now.
 
+<p align="center">
+  <img src="docs/screenshot.png" width="380" alt="Punchlist showing projects with next-up tasks, tasks blocked by other tasks, and tasks waiting on someone">
+  <img src="docs/screenshot-done.png" width="380" alt="Punchlist with finished tasks shown and checked off">
+</p>
+
 ## Install
 
 You need macOS 14 or later. Open Terminal and paste this:
