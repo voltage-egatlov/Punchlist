@@ -8,26 +8,26 @@ the file every second or two.
 It's built for the steps only *you* can do, like "click the button in App Store Connect" or
 "rotate that API key". Tasks can wait on other tasks, so the app shows you what you can do right now.
 
-## Quick start: let Claude set it up
-
-If you use [Claude Code](https://claude.com/claude-code), clone the repo, open Claude in it,
-and ask it to set things up:
-
-```sh
-git clone https://github.com/voltage-egatlov/Punchlist.git
-cd Punchlist
-claude
-```
-
-Then type: **"Set up Punchlist for me."** Claude follows `CLAUDE.md` in this repo. It builds
-and installs the app, then adds the instructions below to your global Claude settings, so
-every Claude session from then on keeps your list up to date. To do it by hand instead,
-read on.
-
 ## Install
 
-You need macOS 14 or later and Apple's command line tools (run `xcode-select --install` once
-if you've never installed them).
+You need macOS 14 or later. Open Terminal and paste this:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/voltage-egatlov/Punchlist/master/install.sh | sh
+```
+
+That downloads the app, puts it in `~/Applications`, and starts it. Then it asks whether
+Claude Code should keep your list up to date. Answer `y` if you use Claude Code (more on that
+[below](#use-it-with-claude)).
+
+A checklist icon appears in the menu bar. The number next to it is how many tasks you can do
+right now. To have it start when you log in, open it and tick **Open at login** at the bottom.
+Run the same command again any time to update.
+
+<details>
+<summary>Build it from source instead</summary>
+
+You need Xcode, or Apple's command line tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/voltage-egatlov/Punchlist.git
@@ -35,10 +35,9 @@ cd Punchlist
 ./scripts/build-app.sh
 ```
 
-That builds `Punchlist.app`, copies it to `~/Applications`, and starts it. A checklist icon
-appears in the menu bar. The number next to it is how many tasks you can do right now.
-
-To have it start when you log in, open it and tick **Open at login** at the bottom.
+Or open Claude Code in the cloned folder and say **"Set up Punchlist for me."** It follows
+`CLAUDE.md` in this repo.
+</details>
 
 ## Use it
 
@@ -76,9 +75,10 @@ From the add box you can type tags too: `TT: Submit for review | after: TT-1`.
 ## Use it with Claude
 
 Claude Code can read and write `~/Punchlist/tasks.md` like any other file. It only does that
-if you tell it to, though. Paste this into your **global** Claude instructions file,
-`~/.claude/CLAUDE.md` (create it if it doesn't exist). Then every Claude Code session in every
-project knows about your list:
+if you tell it to, though. If you answered `y` in the installer, that's already done.
+Otherwise, paste this into your **global** Claude instructions file, `~/.claude/CLAUDE.md`
+(create it if it doesn't exist). Then every Claude Code session in every project knows about
+your list. The same text is in [`claude/punchlist-rules.md`](claude/punchlist-rules.md).
 
 ```markdown
 ## Punchlist (my to-do list)
@@ -112,6 +112,8 @@ open won't see it until you restart it.
 - **A different shortcut:** change the `HotKey(...)` line in `Sources/Punchlist/main.swift`.
 - After any change, run `./scripts/build-app.sh` again. It rebuilds the app and restarts it.
 - Run the tests with `swift test`.
+- To publish a new version for the installer, run `./scripts/release.sh 1.1`. It makes a
+  GitHub release, and `install.sh` always downloads the newest one.
 
 ## Uninstall
 
